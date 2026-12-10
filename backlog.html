@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Backlog</title>
+<style>
+body {
+  background-color: #e8f5e9;
+  font-family: Arial;
+  text-align: center;
+}
+h1 {
+  color: darkgreen;
+}
+h2 {
+  color: seagreen;
+}
+.menu a {
+  background-color: seagreen;
+  color: white;
+  padding: 8px 15px;
+  margin: 3px;
+  border-radius: 5px;
+  text-decoration: none;
+  display: inline-block;
+}
+table {
+  margin: auto;
+  border-collapse: collapse;
+  width: 90%;
+}
+th {
+  background-color: seagreen;
+  color: white;
+  padding: 10px;
+}
+td {
+  border: 1px solid gray;
+  padding: 10px;
+  background-color: white;
+}
+form {
+  background-color: white;
+  width: 300px;
+  margin: 20px auto;
+  padding: 15px;
+  border-radius: 10px;
+}
+input, select, textarea {
+  width: 90%;
+  margin-bottom: 10px;
+}
+button {
+  background-color: orange;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+}
+.estado {
+  background-color: lightgray;
+  width: 120px;
+}
+</style>
+</head>
+<body>
+
+<h1>Nuestro Product Backlog</h1>
+<p class="menu">
+  <a href="index.html">Inicio</a>
+  <a href="registro.html">Registrar reciclaje</a>
+  <a href="backlog.html">Backlog</a>
+</p>
+
+<p>Presiona el botón de Estado para avanzar la tarea: Por hacer, En proceso, Hecho.</p>
+
+<table id="tablaBacklog">
+  <tr>
+    <th>N.º</th>
+    <th>Historia de usuario</th>
+    <th>Prioridad</th>
+    <th>Sprint</th>
+    <th>Estado</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Como alumno, quiero registrarme con mi nombre, semestre y grupo para participar en Halcones Verdes.</td>
+    <td>Alta</td>
+    <td>Sprint 1</td>
+    <td><button type="button" class="estado" onclick="cambiarEstado(this)">Por hacer</button></td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Como alumno, quiero capturar los kilos que entrego para que quede registrado.</td>
+    <td>Alta</td>
+    <td>Sprint 1</td>
+    <td><button type="button" class="estado" onclick="cambiarEstado(this)">Por hacer</button></td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Como maestro, quiero ver la lista de entregas para no llevar el papeleo a mano.</td>
+    <td>Alta</td>
+    <td>Sprint 2</td>
+    <td><button type="button" class="estado" onclick="cambiarEstado(this)">Por hacer</button></td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>Como maestro, quiero saber quién cumplió su meta para dar seguimiento a los pendientes.</td>
+    <td>Media</td>
+    <td>Sprint 2</td>
+    <td><button type="button" class="estado" onclick="cambiarEstado(this)">Por hacer</button></td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>Como maestro, quiero ver el total de kilos para conocer cuánto recicla la escuela.</td>
+    <td>Media</td>
+    <td>Sprint 3</td>
+    <td><button type="button" class="estado" onclick="cambiarEstado(this)">Por hacer</button></td>
+  </tr>
+</table>
+
+<h2>Agregar nueva historia</h2>
+<form>
+  <label>Historia de usuario:</label><br>
+  <textarea id="historia" rows="4" placeholder="Como ___, quiero ___ para ___"></textarea><br>
+
+  <label>Prioridad:</label><br>
+  <select id="prioridad">
+    <option>Alta</option>
+    <option>Media</option>
+    <option>Baja</option>
+    <option>Urgente</option>
+  </select><br>
+
+  <label>Sprint:</label><br>
+  <select id="sprint">
+    <option>Sprint 1</option>
+    <option>Sprint 2</option>
+    <option>Sprint 3</option>
+  </select><br>
+
+  <button type="button" onclick="agregarHistoria()">Agregar</button>
+</form>
+<p id="mensaje"></p>
+
+<h2>Retrospectiva</h2>
+<table>
+  <tr>
+    <th>Qué salió bien</th>
+    <th>Qué podemos mejorar</th>
+  </tr>
+  <tr>
+    <td>Elegimos una idea que resuelve un problema real de la escuela.</td>
+    <td>Guardar los datos para que no se borren al recargar la página.</td>
+  </tr>
+  <tr>
+    <td>El registro y la lista funcionan con botones.</td>
+    <td>Agregar un buscador y filtros por grupo.</td>
+  </tr>
+</table>
+<br><br>
+
+<script>
+// Cambia el texto y el color del botón de estado
+function cambiarEstado(boton) {
+  if (boton.innerHTML == "Por hacer") {
+    boton.innerHTML = "En proceso";
+    boton.style.backgroundColor = "gold";
+  } else if (boton.innerHTML == "En proceso") {
+    boton.innerHTML = "Hecho";
+    boton.style.backgroundColor = "lightgreen";
+  } else {
+    boton.innerHTML = "Por hacer";
+    boton.style.backgroundColor = "lightgray";
+  }
+}
+
+// Agrega una historia nueva a la tabla del backlog
+function agregarHistoria() {
+  var historia = document.getElementById("historia").value;
+  var prioridad = document.getElementById("prioridad").value;
+  var sprint = document.getElementById("sprint").value;
+  var mensaje = document.getElementById("mensaje");
+
+  if (historia == "") {
+    mensaje.innerHTML = "Escribe la historia de usuario.";
+    mensaje.style.color = "red";
+    return;
+  }
+
+  var tabla = document.getElementById("tablaBacklog");
+  var fila = tabla.insertRow();
+  fila.insertCell(0).innerHTML = tabla.rows.length - 1;
+  fila.insertCell(1).innerHTML = historia;
+  fila.insertCell(2).innerHTML = prioridad;
+  fila.insertCell(3).innerHTML = sprint;
+  fila.insertCell(4).innerHTML = '<button type="button" class="estado" onclick="cambiarEstado(this)">Por hacer</button>';
+
+  document.getElementById("historia").value = "";
+  mensaje.innerHTML = "Historia agregada.";
+  mensaje.style.color = "green";
+}
+</script>
+
+</body>
+</html>

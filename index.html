@@ -1,0 +1,152 @@
+<!DOC<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Halcones Verdes</title>
+<style>
+body {
+  background-color: #e8f5e9;
+  font-family: Arial;
+  text-align: center;
+}
+h1 {
+  color: darkgreen;
+}
+h2 {
+  color: seagreen;
+}
+.menu a {
+  background-color: seagreen;
+  color: white;
+  padding: 8px 15px;
+  margin: 3px;
+  border-radius: 5px;
+  text-decoration: none;
+  display: inline-block;
+}
+img {
+  width: 300px;
+  border-radius: 15px;
+}
+table {
+  margin: auto;
+  border-collapse: collapse;
+  width: 60%;
+}
+th {
+  background-color: seagreen;
+  color: white;
+  padding: 10px;
+}
+td {
+  border: 1px solid gray;
+  padding: 10px;
+  background-color: white;
+}
+.caja {
+  background-color: white;
+  width: 300px;
+  margin: 20px auto;
+  padding: 15px;
+  border-radius: 10px;
+}
+.caja select, .caja input {
+  width: 90%;
+  margin-bottom: 10px;
+}
+button {
+  background-color: orange;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<h1>Halcones Verdes</h1>
+<p class="menu">
+  <a href="index.html">Inicio</a>
+  <a href="registro.html">Registrar reciclaje</a>
+  <a href="backlog.html">Backlog</a>
+</p>
+
+<p>Aplicación para registrar el material de reciclaje que entrega cada alumno de la escuela.</p>
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQg3cPEedelAbvp5-Uh36ayhu3_sTo6o0CIfGhQUxYxjA&s=10" alt="Imagen de reciclaje">
+
+<h2>Metas de reciclaje por semestre</h2>
+<table>
+  <tr>
+    <th>Semestre</th>
+    <th>Kilos que se piden</th>
+  </tr>
+  <tr>
+    <td>1.º a 3.º</td>
+    <td>3 kg</td>
+  </tr>
+  <tr>
+    <td>4.º a 6.º</td>
+    <td>5 kg</td>
+  </tr>
+</table>
+
+<h2>Integrantes</h2>
+<table>
+  <tr>
+    <th>Nombre</th>
+    <th>Rol</th>
+  </tr>
+  <tr>
+    <td>Emiliano</td>
+    <td>Product Owner</td>
+  </tr>
+  <tr>
+    <td>Xaby</td>
+    <td>Scrum Master</td>
+  </tr>
+</table>
+
+<h2>¿Cuánto me falta para mi meta?</h2>
+<div class="caja">
+  <label>Mi semestre:</label><br>
+  <select id="semestre">
+    <option value="1">1.º semestre</option>
+    <option value="2">2.º semestre</option>
+    <option value="3">3.º semestre</option>
+    <option value="4">4.º semestre</option>
+    <option value="5">5.º semestre</option>
+    <option value="6">6.º semestre</option>
+  </select><br>
+  <label>Kilos que ya entregué:</label><br>
+  <input type="number" id="entregado" placeholder="Ejemplo: 1.5"><br>
+  <button type="button" onclick="calcular()">Calcular</button>
+  <p id="resultado"></p>
+</div>
+
+<script>
+function calcular() {
+  var semestre = Number(document.getElementById("semestre").value);
+  var entregado = Number(document.getElementById("entregado").value);
+  var resultado = document.getElementById("resultado");
+
+  var meta;
+  if (semestre <= 3) {
+    meta = 3;
+  } else {
+    meta = 5;
+  }
+
+  if (entregado >= meta) {
+    resultado.innerHTML = "¡Felicidades! Ya cumpliste tu meta de " + meta + " kg.";
+    resultado.style.color = "green";
+  } else {
+    var falta = meta - entregado;
+    resultado.innerHTML = "Tu meta es de " + meta + " kg. Te faltan " + falta + " kg.";
+    resultado.style.color = "darkorange";
+  }
+}
+</script>
+
+</body>
+</html>

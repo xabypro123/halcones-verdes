@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Registro de reciclaje</title>
+<style>
+body {
+  background-color: #e8f5e9;
+  font-family: Arial;
+  text-align: center;
+}
+h1 {
+  color: darkgreen;
+}
+table {
+  margin: auto;
+  border-collapse: collapse;
+  width: 90%;
+}
+th {
+  background-color: seagreen;
+  color: white;
+  padding: 10px;
+}
+td {
+  border: 1px solid gray;
+  padding: 10px;
+}
+form {
+  background-color: white;
+  width: 300px;
+  margin: 20px auto;
+  padding: 15px;
+  border-radius: 10px;
+}
+input, select {
+  width: 90%;
+  margin-bottom: 10px;
+}
+button {
+  background-color: orange;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+}
+a {
+  color: darkgreen;
+  font-size: 20px;
+}
+</style>
+</head>
+<body>
+<h1>Registro de reciclaje</h1>
+
+<form>
+  <label>Nombre completo:</label><br>
+  <input type="text" id="nombre" placeholder="Escribe tu nombre completo"><br>
+
+  <label>Semestre:</label><br>
+  <select id="semestre">
+    <option value="1">1.º semestre</option>
+    <option value="2">2.º semestre</option>
+    <option value="3">3.º semestre</option>
+    <option value="4">4.º semestre</option>
+    <option value="5">5.º semestre</option>
+    <option value="6">6.º semestre</option>
+  </select><br>
+
+  <label>Grupo:</label><br>
+  <input type="text" id="grupo" placeholder="Ejemplo: A"><br>
+
+  <label>Material:</label><br>
+  <select id="material">
+    <option>Papel</option>
+    <option>Cartón</option>
+    <option>PET</option>
+    <option>Aluminio</option>
+    <option>Vidrio</option>
+  </select><br>
+
+  <label>Kilos entregados:</label><br>
+  <input type="number" id="kilos" placeholder="Ejemplo: 2"><br>
+
+  <label>Fecha de entrega:</label><br>
+  <input type="date" id="fecha"><br>
+
+  <button type="button" onclick="agregar()">Agregar</button>
+</form>
+
+<h2>Lista de entregas</h2>
+<table id="tabla">
+  <tr>
+    <th>Nombre</th>
+    <th>Semestre</th>
+    <th>Grupo</th>
+    <th>Material</th>
+    <th>Kilos</th>
+    <th>Fecha</th>
+    <th>Estado</th>
+  </tr>
+</table>
+
+<h2>Total de kilos: <span id="total">0</span></h2>
+
+<a href="index.html">Volver al inicio</a>
+
+<script>
+var total = 0;
+
+function agregar() {
+  // 1. Leer lo que escribió el usuario
+  var nombre = document.getElementById("nombre").value;
+  var semestre = document.getElementById("semestre").value;
+  var grupo = document.getElementById("grupo").value;
+  var material = document.getElementById("material").value;
+  var kilos = Number(document.getElementById("kilos").value);
+  var fecha = document.getElementById("fecha").value;
+
+  // 2. Revisar que no falte nada
+  if (nombre == "" || grupo == "" || fecha == "" || kilos <= 0) {
+    alert("Llena todos los campos y escribe los kilos");
+    return;
+  }
+
+  // 3. Saber cuántos kilos le piden según su semestre
+  var meta;
+  if (semestre <= 3) {
+    meta = 3;
+  } else {
+    meta = 5;
+  }
+
+  // 4. Ver si cumplió o está pendiente
+  var estado;
+  if (kilos >= meta) {
+    estado = "Cumplió";
+  } else {
+    estado = "Pendiente";
+  }
+
+  // 5. Agregar una fila nueva a la tabla
+  var tabla = document.getElementById("tabla");
+  var fila = tabla.insertRow();
+  fila.insertCell(0).innerHTML = nombre;
+  fila.insertCell(1).innerHTML = semestre + ".º";
+  fila.insertCell(2).innerHTML = grupo;
+  fila.insertCell(3).innerHTML = material;
+  fila.insertCell(4).innerHTML = kilos;
+  fila.insertCell(5).innerHTML = fecha;
+  fila.insertCell(6).innerHTML = estado;
+
+  // 6. Sumar al total
+  total = total + kilos;
+  document.getElementById("total").innerHTML = total;
+}
+</script>
+</body>
+</html>
